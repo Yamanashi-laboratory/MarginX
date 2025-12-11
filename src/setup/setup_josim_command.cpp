@@ -37,9 +37,9 @@ void setup_josim_command(vector<string> arg_arr){
     if(!filesystem::is_regular_file(absoluteDirectoryPath)){ //if there is [input].cir, change the name of filename to .inp
         absoluteDirectoryPath = absoluteDirectoryPath_cmake;
     }
-            cout << absoluteDirectoryPath << endl;
-            cout << executablePath << endl;
-            cout << directoryPath <<endl;
+            //cout << absoluteDirectoryPath << endl;
+            //cout << executablePath << endl;
+            //cout << directoryPath <<endl;
     ifstream fmargin(absoluteDirectoryPath);
     if (!fmargin){
 
