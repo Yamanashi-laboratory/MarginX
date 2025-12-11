@@ -20,7 +20,7 @@ void setup_josim_command(vector<string> arg_arr){
     // 実行ファイルのパスを取得
     filesystem::path executablePath = filesystem::absolute(filesystem::path(arg_arr[0]));
     // ディレクトリ部分を取得
-    filesystem::path directoryPath = executablePath.parent_path();
+    filesystem::path directoryPath = (executablePath.parent_path()).parent_path();
 
     // ディレクトリの絶対パスを文字列として取得
     string absoluteDirectoryPath = directoryPath.string();
@@ -38,7 +38,8 @@ void setup_josim_command(vector<string> arg_arr){
         absoluteDirectoryPath = absoluteDirectoryPath_cmake;
     }
             cout << absoluteDirectoryPath << endl;
-
+            cout << executablePath << endl;
+            cout << directoryPath <<endl;
     ifstream fmargin(absoluteDirectoryPath);
     if (!fmargin){
 
