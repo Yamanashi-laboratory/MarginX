@@ -44,6 +44,7 @@ void setup_josim_command(vector<string> arg_arr){
     if (!fmargin){
 
             cout << "can't open file!" << endl;
+            cout << absoluteDirectoryPath << endl;
             exit(1);
         
     }

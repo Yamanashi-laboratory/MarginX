@@ -20,7 +20,7 @@ void setup_jsim_command(vector<string> arg_arr){
     // 実行ファイルのパスを取得
     filesystem::path executablePath = filesystem::absolute(filesystem::path(arg_arr[0]));
     // ディレクトリ部分を取得
-    filesystem::path directoryPath = executablePath.parent_path();
+    filesystem::path directoryPath = (executablePath.parent_path()).parent_path();
 
     // ディレクトリの絶対パスを文字列として取得
     string absoluteDirectoryPath = directoryPath.string();
@@ -37,14 +37,14 @@ void setup_jsim_command(vector<string> arg_arr){
     if(!filesystem::is_regular_file(absoluteDirectoryPath)){ //if there is [input].cir, change the name of filename to .inp
         absoluteDirectoryPath = absoluteDirectoryPath_cmake;
     }
-            cout << absoluteDirectoryPath << endl;
 
     ifstream fmargin(absoluteDirectoryPath);
     if (!fmargin){
 
             cout << "can't open file!" << endl;
+            cout << absoluteDirectoryPath << endl;
             exit(1);
-        
+
     }
 
     vector<string> lines;
