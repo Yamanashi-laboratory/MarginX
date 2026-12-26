@@ -1,0 +1,4 @@
+build/
+result.csv
+result_*.csv
+result_*.txt
